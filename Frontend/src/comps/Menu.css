@@ -1,0 +1,96 @@
+/*[cite: 5] */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 80px;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(8,8,13,0.0);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--bd);
+  background: var(--sf);
+}
+
+.menu-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--tx);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.menu-logo span { color: var(--ac); }
+
+.menu-links {
+  list-style: none;
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.menu-link {
+  color: var(--tm);
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  position: relative;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.3s;
+  white-space: nowrap;
+}
+.menu-link:hover { 
+  color: var(--tx); 
+  background: var(--sf2); 
+  transform: translateY(-1px);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+body.light .menu-link:hover {
+  text-shadow: none;
+}
+.menu-link.active { 
+  color: var(--ac); 
+  background: var(--acg); 
+  box-shadow: inset 0 0 4px var(--acg);
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, border-color 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { 
+  background: var(--sf2); 
+  border-color: var(--ac); 
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 0 10px var(--acg);
+}
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 700px) {
+  .menu { padding: 0 1rem; }
+  .menu-link { font-size: 18px; padding: 0.35rem 0.55rem; }
+  .menu-logo { font-size: 24px; }
+}
+@media (max-width: 480px) {
+  .menu-link { font-size: 16px; padding: 0.3rem 0.4rem; letter-spacing: 0.01em; }
+}

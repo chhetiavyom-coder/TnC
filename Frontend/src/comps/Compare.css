@@ -1,0 +1,1145 @@
+/* ================= PAGE CONTAINER ================= */
+.compare-page {
+  min-height: 100vh;
+  padding: 48px 24px 96px;
+  background: transparent;
+  color: var(--tx);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  animation: fadeIn 0.5s ease both;
+}
+
+/* ================= HEADER ================= */
+.compare-head {
+  margin-bottom: 32px;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.compare-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--ac);
+  margin-bottom: 10px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+  animation: technicalFloat 6s ease-in-out infinite;
+}
+
+.compare-sub {
+  font-size: 18px;
+  color: var(--tm);
+  letter-spacing: 1px;
+  line-height: 1.7;
+}
+
+/* ================= TACTICAL SEARCH DECKS ================= */
+.compare-inputs {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 50ms both;
+}
+
+.url {
+  flex: 1;
+  min-width: 260px;
+  height: 56px;
+  background: var(--sf);
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 0 18px;
+  font-size: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.url::placeholder {
+  color: var(--td);
+}
+
+.url:focus {
+  border-color: var(--ac);
+  background: var(--sf2);
+  box-shadow: 0 0 16px var(--acg);
+}
+
+.vs {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ac);
+  letter-spacing: 2px;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= COMMAND COMPONENT BUTTON ================= */
+.compare-btn {
+  min-width: 220px;
+  height: 56px;
+  border: 1px solid var(--ac);
+  border-radius: 8px;
+  background: var(--ac);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.compare-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--acg), 0 0 12px var(--ac);
+  filter: brightness(1.1);
+}
+
+.compare-btn:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.compare-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ================= ERROR FEEDBACK ================= */
+.compare-error {
+  margin-top: 24px;
+  color: var(--hi);
+  font-size: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--hibg);
+  border: 1px solid rgba(232, 80, 58, 0.25);
+  padding: 16px 20px;
+  border-radius: 8px;
+  animation: fadeIn 0.3s ease both;
+}
+
+/* ================= STICKY COMPARISON TELEMETRY HUB ================= */
+.compare-telemetry-hub {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-bottom: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  box-sizing: border-box;
+  backdrop-filter: blur(24px);
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (max-width: 900px) {
+  .compare-telemetry-hub {
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    top: auto;
+    gap: 12px;
+  }
+}
+
+.hub-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8px;
+  border-right: 1px solid var(--bd);
+}
+
+.hub-metric:last-child {
+  border-right: none;
+}
+
+@media (max-width: 900px) {
+  .hub-metric:nth-child(2) {
+    border-right: none;
+  }
+}
+
+.hub-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--td);
+  margin-bottom: 4px;
+}
+
+.hub-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ac);
+  line-height: 1;
+}
+
+.hub-value.variance {
+  color: var(--hi);
+}
+
+/* ================= RESULTS GRID DECK ================= */
+.results-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: 100%;
+}
+
+/* ================= WIREFRAME TERMINAL PANEL ================= */
+.result-card {
+  background: var(--sf);
+  border: 1px solid var(--bd2); /* ultra-thin wireframe border */
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  box-sizing: border-box;
+  backdrop-filter: blur(24px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bd), transparent);
+  opacity: 0.6;
+}
+
+.result-card:hover {
+  border-color: var(--bd);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ================= SITE NAME METRIC ================= */
+.site-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--ac);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  word-break: break-word;
+  letter-spacing: -1px;
+}
+
+/* ================= RISK LIST ================= */
+.risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ================= RISK ITEM WIDGET ================= */
+.risk-card {
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--sf2);
+  backdrop-filter: blur(16px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.risk-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+  background: var(--sf3);
+  border-color: var(--bd2);
+}
+
+.risk-card:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* ================= SEVERITY LEVEL ================= */
+.risk-sev {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= CLAUSE HEADER ================= */
+.risk-clause {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tx);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ================= REASON ================= */
+.risk-reason {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--tm);
+  word-break: break-word;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= DATA CHART OVERLAYS ================= */
+.risk-graph {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 32px auto;
+}
+
+.risk-graph svg {
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+/* ================= PROGRESS RINGS ================= */
+.safe-ring {
+  stroke: var(--lo);
+  filter: drop-shadow(0 0 10px var(--lo));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.medium-ring {
+  stroke: var(--me);
+  filter: drop-shadow(0 0 10px var(--me));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.high-ring {
+  stroke: var(--hi);
+  filter: drop-shadow(0 0 10px var(--hi));
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease;
+}
+
+/* ================= GRAPH TEXTS ================= */
+.graph-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.graph-total {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--tx);
+  line-height: 1;
+}
+
+.graph-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--td);
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= GLOBAL SCROLL FIXES ================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ================= RESPONSIVE LAYOUTS ================= */
+@media (max-width: 1100px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .url {
+    width: 100%;
+  }
+
+  .compare-btn {
+    width: 100%;
+  }
+
+  .vs {
+    align-self: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .compare-page {
+    padding: 32px 16px 64px;
+  }
+
+  .compare-title {
+    font-size: 36px;
+  }
+
+  .compare-sub {
+    font-size: 15px;
+  }
+
+  .site-name {
+    font-size: 24px;
+  }
+
+  .risk-clause {
+    font-size: 16px;
+  }
+
+  .risk-reason {
+    font-size: 14px;
+  }
+
+  .risk-graph {
+    width: 180px;
+    height: 180px;
+  }
+
+  .graph-total {
+    font-size: 42px;
+  }
+}
+
+/* ================= ONBOARDING SHOWCASE ================= */
+.compare-showcase {
+  margin-top: 48px;
+  width: 100%;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.showcase-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.showcase-header h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ac);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.showcase-header p {
+  font-size: 16px;
+  color: var(--tm);
+  line-height: 1.6;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 24px;
+}
+
+.quick-try-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border: 1px solid var(--ac);
+  border-radius: 8px;
+  background: var(--acg);
+  color: var(--ac);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.quick-try-btn i {
+  font-size: 18px;
+}
+
+.quick-try-btn:hover {
+  background: var(--ac);
+  color: var(--bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--acg), 0 0 12px var(--ac);
+}
+
+.quick-try-btn:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.showcase-card {
+  background: var(--sf);
+  border: 1px solid var(--bd2);
+  border-radius: 12px;
+  padding: 28px 24px;
+  text-align: left;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.showcase-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ac);
+  box-shadow: 0 12px 36px var(--acg), 0 4px 20px rgba(0,0,0,0.25);
+  background: var(--sf2);
+}
+
+.showcase-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--sf2);
+  border: 1px solid var(--bd2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--ac);
+  font-size: 24px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-card:hover .showcase-icon {
+  background: var(--acg);
+  border-color: var(--ac);
+  transform: scale(1.05);
+}
+
+.showcase-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tx);
+  margin-bottom: 12px;
+}
+
+.showcase-card p {
+  font-size: 14px;
+  color: var(--tm);
+  line-height: 1.6;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 0;
+}
+
+/* ================= RESPONSIVE LAYOUTS UPDATE ================= */
+@media (max-width: 950px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ================= BEYBLADE ARENA SPINNER LOADER ================= */
+.compare-loader-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 450px;
+  width: 100%;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  animation: fadeIn 0.4s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.beyblade-arena {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 220px;
+  margin-bottom: 32px;
+  background: radial-gradient(ellipse at center, rgba(212, 168, 67, 0.04) 0%, rgba(58, 184, 176, 0.02) 40%, rgba(0, 0, 0, 0) 70%);
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6), 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: arenaShake 3s ease-in-out infinite;
+}
+
+/* Light mode stadium adjustment */
+body.light .beyblade-arena {
+  background: radial-gradient(ellipse at center, rgba(184, 134, 11, 0.04) 0%, rgba(42, 157, 148, 0.02) 40%, rgba(0, 0, 0, 0) 70%);
+  border: 1px dashed rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.beyblade-arena::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.015);
+  border-radius: 100px;
+  pointer-events: none;
+}
+
+body.light .beyblade-arena::before {
+  border-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Arena grid overlay */
+.arena-grid {
+  position: absolute;
+  inset: 20px;
+  border-radius: 90px;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 15px 15px;
+  background-position: center;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+body.light .arena-grid {
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.015) 1px, transparent 1px);
+}
+
+/* Stadium center collision mark */
+.arena-center-mark {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.arena-center-mark::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.arena-center-mark::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.light .arena-center-mark {
+  border-color: rgba(0, 0, 0, 0.05);
+}
+body.light .arena-center-mark::after,
+body.light .arena-center-mark::before {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* Beyblades Base */
+.beyblade {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  top: calc(50% - 45px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  user-select: none;
+}
+
+.left-blade {
+  color: var(--ac);
+  left: 40px;
+  filter: drop-shadow(0 0 15px var(--acg));
+  animation: leftBladeClash 3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.right-blade {
+  color: var(--lo);
+  right: 40px;
+  filter: drop-shadow(0 0 15px var(--lobg));
+  animation: rightBladeClash 3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+/* SVG Spinner Components */
+.beyblade-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Animations of internal parts */
+/* Outer spiked ring - ultra fast spin */
+.left-blade .beyblade-attack-ring {
+  transform-origin: 60px 60px;
+  animation: spin 0.22s linear infinite;
+}
+
+.right-blade .beyblade-attack-ring {
+  transform-origin: 60px 60px;
+  animation: spin-reverse 0.22s linear infinite;
+}
+
+/* Inner metal weight star - medium spin opposite direction */
+.left-blade .beyblade-weight-disk {
+  transform-origin: 60px 60px;
+  animation: spin-reverse 0.6s linear infinite;
+}
+
+.right-blade .beyblade-weight-disk {
+  transform-origin: 60px 60px;
+  animation: spin 0.6s linear infinite;
+}
+
+/* Center core - stays upright but vibrates/wobbles slightly */
+.beyblade-core {
+  transform-origin: 60px 60px;
+  animation: coreWobble 0.15s linear infinite;
+}
+
+.bit-chip-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 900;
+  fill: #ffffff;
+  text-shadow: 0 0 6px currentColor;
+}
+
+/* Spark & Impact Effects in Center */
+.collision-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+}
+
+.spark-shockwave {
+  border: 2px solid var(--ac);
+  box-shadow: 0 0 20px var(--ac), inset 0 0 15px var(--ac);
+  animation: sparkShock 3s cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+}
+
+.spark-particles {
+  background: radial-gradient(circle, #ffffff 10%, var(--lo) 40%, transparent 70%);
+  filter: blur(1px);
+  animation: sparkParticles 3s cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+}
+
+/* Flash of light during impacts */
+.collision-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 10%, var(--ac) 30%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: screen;
+  animation: flashBurst 3s cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+}
+
+/* Typography elements */
+.beyblade-loader-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tx);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 12px;
+  animation: blink 2.5s infinite;
+}
+
+.beyblade-loader-subtext {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--tm);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+/* ================= ANIMATION KEYFRAMES ================= */
+
+/* Left Blade Clash Choreography */
+@keyframes leftBladeClash {
+  /* 0% to 20% (0s - 0.6s): Spinning & charging in place, subtle hover vibration */
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translateX(-4px) rotate(-3deg) scale(1.02);
+  }
+  20% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  
+  /* 20% to 30% (0.6s - 0.9s): High speed dash towards center */
+  28% {
+    transform: translateX(85px) rotate(10deg) scale(1.05);
+  }
+  
+  /* 30% (0.9s): IMPACT 1! Smash hard slightly past center */
+  30% {
+    transform: translateX(98px) rotate(-15deg) scale(1.1);
+  }
+  
+  /* 30% to 33.3% (0.9s - 1.0s): Recoil bounce back */
+  32% {
+    transform: translateX(25px) rotate(25deg) scale(0.95);
+  }
+  
+  /* 33.3% to 50% (1.0s - 1.5s): Wobble recovery in middle zone */
+  38% {
+    transform: translateX(35px) rotate(15deg) scale(0.98);
+  }
+  44% {
+    transform: translateX(20px) rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: translateX(10px) rotate(0deg) scale(1);
+  }
+
+  /* 50% to 66.6% (1.5s - 2.0s): Draw back slightly to charge for second strike */
+  58% {
+    transform: translateX(-8px) rotate(-5deg) scale(1.03);
+  }
+  66% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+
+  /* 66.6% to 73.3% (2.0s - 2.2s): Second charge & dash */
+  71% {
+    transform: translateX(80px) rotate(8deg) scale(1.04);
+  }
+
+  /* 73.3% (2.2s): IMPACT 2! Smashes back in center */
+  73% {
+    transform: translateX(96px) rotate(-12deg) scale(1.08);
+  }
+
+  /* 73.3% to 80% (2.2s - 2.4s): Recoil bounce back */
+  75% {
+    transform: translateX(18px) rotate(20deg) scale(0.96);
+  }
+
+  /* 80% to 100% (2.4s - 3.0s): Pull back to home base & spin cooldown */
+  85% {
+    transform: translateX(10px) rotate(5deg) scale(0.98);
+  }
+  92% {
+    transform: translateX(3px) rotate(-1deg) scale(1);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+/* Right Blade Clash Choreography */
+@keyframes rightBladeClash {
+  /* 0% to 20% (0s - 0.6s): Spinning & charging in place, subtle hover vibration */
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translateX(4px) rotate(3deg) scale(1.02);
+  }
+  20% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  
+  /* 20% to 30% (0.6s - 0.9s): High speed dash towards center */
+  28% {
+    transform: translateX(-85px) rotate(-10deg) scale(1.05);
+  }
+  
+  /* 30% (0.9s): IMPACT 1! Smash hard slightly past center */
+  30% {
+    transform: translateX(-98px) rotate(15deg) scale(1.1);
+  }
+  
+  /* 30% to 33.3% (0.9s - 1.0s): Recoil bounce back */
+  32% {
+    transform: translateX(-25px) rotate(-25deg) scale(0.95);
+  }
+  
+  /* 33.3% to 50% (1.0s - 1.5s): Wobble recovery in middle zone */
+  38% {
+    transform: translateX(-35px) rotate(-15deg) scale(0.98);
+  }
+  44% {
+    transform: translateX(-20px) rotate(8deg) scale(1);
+  }
+  50% {
+    transform: translateX(-10px) rotate(0deg) scale(1);
+  }
+
+  /* 50% to 66.6% (1.5s - 2.0s): Draw back slightly to charge for second strike */
+  58% {
+    transform: translateX(8px) rotate(5deg) scale(1.03);
+  }
+  66% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+
+  /* 66.6% to 73.3% (2.0s - 2.2s): Second charge & dash */
+  71% {
+    transform: translateX(-80px) rotate(-8deg) scale(1.04);
+  }
+
+  /* 73.3% (2.2s): IMPACT 2! Smashes back in center */
+  73% {
+    transform: translateX(-96px) rotate(12deg) scale(1.08);
+  }
+
+  /* 73.3% to 80% (2.2s - 2.4s): Recoil bounce back */
+  75% {
+    transform: translateX(-18px) rotate(-20deg) scale(0.96);
+  }
+
+  /* 80% to 100% (2.4s - 3.0s): Pull back to home base & spin cooldown */
+  85% {
+    transform: translateX(-10px) rotate(-5deg) scale(0.98);
+  }
+  92% {
+    transform: translateX(-3px) rotate(1deg) scale(1);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+/* Arena Shaking Impact Vibration */
+@keyframes arenaShake {
+  0%, 28%, 35%, 71%, 78%, 100% {
+    transform: translate(0, 0);
+  }
+  /* Impact 1 Shake: Intense */
+  30% {
+    transform: translate(-5px, 3px) rotate(0.5deg);
+  }
+  31% {
+    transform: translate(4px, -4px) rotate(-0.5deg);
+  }
+  32% {
+    transform: translate(-3px, 2px) rotate(0.2deg);
+  }
+  33% {
+    transform: translate(2px, -1px) rotate(-0.1deg);
+  }
+  34% {
+    transform: translate(-1px, 0.5px);
+  }
+  /* Impact 2 Shake: Medium */
+  73% {
+    transform: translate(-3px, 2px) rotate(0.3deg);
+  }
+  74% {
+    transform: translate(2.5px, -2.5px) rotate(-0.3deg);
+  }
+  75% {
+    transform: translate(-2px, 1px) rotate(0.1deg);
+  }
+  76% {
+    transform: translate(1px, -0.5px);
+  }
+}
+
+/* Spark Shockwave expansion */
+@keyframes sparkShock {
+  0%, 29%, 72% {
+    width: 0px;
+    height: 0px;
+    opacity: 0;
+    border-color: var(--ac);
+  }
+  /* Impact 1 Spark */
+  30% {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    border-color: #ffffff;
+  }
+  34% {
+    width: 180px;
+    height: 180px;
+    opacity: 0.6;
+    border-color: var(--ac);
+  }
+  38% {
+    width: 280px;
+    height: 280px;
+    opacity: 0;
+  }
+  /* Hold empty until Impact 2 */
+  70% {
+    width: 0px;
+    height: 0px;
+    opacity: 0;
+    border-color: var(--lo);
+  }
+  /* Impact 2 Spark */
+  73% {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    border-color: #ffffff;
+  }
+  76% {
+    width: 140px;
+    height: 140px;
+    opacity: 0.5;
+    border-color: var(--lo);
+  }
+  80% {
+    width: 220px;
+    height: 220px;
+    opacity: 0;
+  }
+}
+
+/* Spark Particles explosion */
+@keyframes sparkParticles {
+  0%, 29%, 72% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  /* Impact 1 Particles */
+  30% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0.4;
+  }
+  39% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+  /* Impact 2 Particles */
+  73% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 1;
+  }
+  77% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0.4;
+  }
+  81% {
+    transform: translate(-50%, -50%) scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Glowing flash burst on impact */
+@keyframes flashBurst {
+  0%, 29%, 72% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  /* Impact 1 Flash */
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    background: radial-gradient(circle, #ffffff 20%, var(--ac) 50%, transparent 80%);
+  }
+  32% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+  35% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+  /* Impact 2 Flash */
+  73% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: radial-gradient(circle, #ffffff 20%, var(--lo) 50%, transparent 80%);
+  }
+  75% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  78% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+/* Core wobble */
+@keyframes coreWobble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(0.5px, -0.5px) rotate(1deg); }
+  50% { transform: translate(-0.5px, 0.5px) rotate(-1deg); }
+  75% { transform: translate(0.5px, 0.5px) rotate(0deg); }
+}

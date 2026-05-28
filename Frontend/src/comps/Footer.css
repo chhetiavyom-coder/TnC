@@ -1,0 +1,16 @@
+/*[cite: 2] */
+.footer {
+  border-top: 1px solid var(--bd);
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  color: var(--td);
+  letter-spacing: 0.06em;
+  background: var(--sf);
+}
+
+.sep { color: var(--bd2); }

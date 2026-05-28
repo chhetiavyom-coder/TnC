@@ -1,0 +1,615 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(circle at 50% 30%, rgba(212, 168, 67, 0.04) 0%, transparent 65%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.sidebar {
+  width: 260px; /* Precise width standard */
+  background: var(--sf);
+  border-right: 1px solid var(--bd);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000; /* Raised z-index to stack on top of main navbar and content */
+  position: relative;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Collapsed strip style */
+.sidebar.collapsed {
+  width: 68px;
+  padding: 24px 8px;
+  overflow: visible; /* Enforce visibility for tooltip elements to float freely */
+}
+
+/* Collapsing physics */
+.collapsible-text,
+.collapsible-element {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s;
+}
+
+.sidebar.collapsed .collapsible-text,
+.sidebar.collapsed .collapsible-element {
+  display: none !important; /* Force completely off layout tree to resolve text wrapping glitches */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Centered wrappers inside collapsed sidebar console */
+.sidebar.collapsed .login-link-wrap,
+.sidebar.collapsed .tracker a,
+.sidebar.collapsed .userProfileWrap,
+.sidebar.collapsed .sidebar-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ───────────────── HEADER ROW ───────────────── */
+.sidebar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 12px;
+  min-height: 40px;
+}
+
+.sidebar.collapsed .sidebar-header-row {
+  justify-content: center;
+}
+
+.sidebar-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--tx);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-logo span {
+  color: var(--ac);
+}
+
+.sidebar-toggle-btn {
+  background: none;
+  border: 1px solid var(--bd);
+  color: var(--tm);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.sidebar-toggle-btn:hover {
+  color: var(--tx);
+  border-color: var(--ac);
+  background: var(--acg);
+  transform: scale(1.08);
+}
+
+/* ───────────────── PROFILE & AUTH ───────────────── */
+.userProfileWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.sidebar.collapsed .userProfileWrap {
+  margin-bottom: 8px;
+}
+
+.userProfile {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--sf2);
+  color: var(--tx);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.sidebar.collapsed .userProfile {
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  background: var(--sf2);
+  border-color: var(--bd);
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+}
+
+.profile-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-link-wrap {
+  width: 100%;
+  text-decoration: none;
+}
+
+.loginBtn, .logoutBtn {
+  width: 100%;
+  height: 46px;
+  border: 1px solid rgba(212,168,67,0.22);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(212,168,67,0.14), rgba(212,168,67,0.04));
+  color: var(--ac);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  outline: none;
+}
+
+.loginBtn:hover, .logoutBtn:hover {
+  border-color: rgba(212,168,67,0.6);
+  background: linear-gradient(145deg, rgba(212,168,67,0.22), rgba(212,168,67,0.08));
+  box-shadow: 0 0 16px rgba(212,168,67,0.12);
+  transform: translateY(-1px);
+}
+
+.sidebar.collapsed .loginBtn,
+.sidebar.collapsed .logoutBtn {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* ───────────────── TITLE ROW & INFO ───────────────── */
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  min-height: 32px;
+}
+
+.sidebar.collapsed .title-row {
+  justify-content: center;
+}
+
+.sidebar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tx);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.telemetry-logo {
+  font-size: 20px;
+  color: var(--ac);
+  filter: drop-shadow(0 0 8px var(--ac));
+  animation: blink 2.5s infinite;
+}
+
+.info-wrap {
+  position: relative;
+}
+
+.info-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,168,67,0.2);
+  background: rgba(212,168,67,0.05);
+  color: var(--ac);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.info-btn:hover {
+  background: rgba(212,168,67,0.15);
+  border-color: rgba(212,168,67,0.5);
+  transform: scale(1.05);
+}
+
+.info-popup {
+  position: absolute;
+  top: 32px;
+  right: 0; /* Align right edge with the button, keeping the entire popup within the sidebar */
+  width: 220px; /* Perfectly sized to fit the 260px sidebar width without overflow */
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--sf2);
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2000; /* Boosted z-index to float safely above page elements */
+}
+
+.info-wrap:hover .info-popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ───────────────── INPUT DECK ───────────────── */
+.sidebar-form {
+  margin-top: 12px;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 42px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-container:focus-within {
+  border-color: var(--ac);
+  box-shadow: 0 0 12px var(--acg);
+}
+
+.input-txt {
+  font-size: 12px;
+  color: var(--td);
+  font-family: 'JetBrains Mono', monospace;
+  user-select: none;
+}
+
+.sidebar-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--tx);
+  font-size: 13px;
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.sidebar-input::placeholder {
+  color: var(--td);
+}
+
+.collapsed-search-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: var(--sf2);
+  color: var(--tm);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.collapsed-search-trigger:hover {
+  border-color: var(--ac);
+  color: var(--tx);
+  background: var(--acg);
+  box-shadow: 0 0 12px var(--acg);
+  transform: scale(1.08);
+}
+
+/* ───────────────── TELEMETRY FEED LIST ───────────────── */
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sidebar-btn {
+  text-align: left;
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--tm);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-btn:hover {
+  border-color: var(--ac);
+  background: var(--sf3);
+  color: var(--tx);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 8px var(--acg);
+}
+
+.btn-monogram {
+  display: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .btn-monogram {
+  display: flex !important; /* Force flex centering for the two-letter text monogram */
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  color: var(--ac);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar.collapsed .sidebar-btn {
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 4px;
+  gap: 0; /* Remove gap so the text doesn't overflow or shift horizontally */
+  overflow: hidden; /* Enforce boundary containment */
+  display: flex;
+}
+
+.sidebar.collapsed .sidebar-btn:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 0 12px var(--acg);
+}
+
+
+.hover-tooltip {
+  position: absolute;
+  left: 80px;
+  background: var(--sf3);
+  border: 1px solid var(--bd2);
+  color: var(--tx);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 2000; /* Boosted z-index to avoid main canvas overlap */
+}
+
+.sidebar-btn:hover .hover-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ───────────────── TRACKER DETECTIVE BLOCK ───────────────── */
+.line {
+  border: none;
+  border-top: 1px solid var(--bd);
+  margin: 16px 0;
+}
+
+.tracker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  transition: all 0.3s;
+}
+
+.sidebar.collapsed .tracker {
+  align-items: center;
+}
+
+.tracker-txt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--td);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.tracker-btn {
+  background: var(--ac);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  color: var(--bg);
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px var(--acg);
+  outline: none;
+}
+
+.tracker-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--acg), 0 0 12px var(--ac);
+  filter: brightness(1.1);
+}
+
+.tracker-btn:active {
+  transform: scale(0.97);
+}
+
+.tracker-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .tracker-btn {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* Remove underline from Data Detective link */
+.tracker a,
+.tracker a:hover,
+.tracker a:focus,
+.tracker a:active {
+  text-decoration: none !important;
+}
+
+/* Flowy wave animation for collapsed sidebar components */
+.sidebar.collapsed .loginBtn,
+.sidebar.collapsed .logoutBtn,
+.sidebar.collapsed .userProfile,
+.sidebar.collapsed .telemetry-logo,
+.sidebar.collapsed .collapsed-search-trigger,
+.sidebar.collapsed .sidebar-btn,
+.sidebar.collapsed .tracker-btn {
+  animation: flowyWave 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+  will-change: transform;
+}
+
+/* Disable the animation on hover so the premium hover scales and shadows apply smoothly */
+.sidebar.collapsed .loginBtn:hover,
+.sidebar.collapsed .logoutBtn:hover,
+.sidebar.collapsed .userProfile:hover,
+.sidebar.collapsed .telemetry-logo:hover,
+.sidebar.collapsed .collapsed-search-trigger:hover,
+.sidebar.collapsed .sidebar-btn:hover,
+.sidebar.collapsed .tracker-btn:hover {
+  animation: none !important;
+}
+
+@keyframes flowyWave {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px) translateY(-1px);
+  }
+  50% {
+    transform: translateX(0) translateY(-2px);
+  }
+  75% {
+    transform: translateX(5px) translateY(-1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.main-content-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  height: 100vh;
+}
+
+/* Spinner and small visual components */
+.mini-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 168, 67, 0.2);
+  border-top: 2px solid #d4a843;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}

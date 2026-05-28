@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "T&C URL Sender",
+  "description":"Send URL to analyse Terms and Conditions",
+  "version": "1.0",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+  "extension_pages": "script-src 'self'; object-src 'self'"
+}
+}

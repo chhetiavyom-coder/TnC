@@ -1,0 +1,1000 @@
+/* ================= CORE SYSTEM RESET ================= */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ================= TRACKER PAGE CONTAINER ================= */
+.tracker-page {
+  width: 100%;
+  height: calc(100vh - 144px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 30px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--tx);
+  position: relative;
+  animation: fadeIn 0.5s ease both;
+}
+
+/* ================= HEADING ================= */
+.tracker-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  text-align: center;
+  text-transform: uppercase;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both, technicalFloat 6s ease-in-out infinite 0.7s;
+}
+
+.tracker-heading em {
+  font-style: italic;
+  color: var(--ac);
+  text-shadow: 0 0 20px var(--acg);
+}
+
+/* ================= INPUT SEARCH WRAPPER ================= */
+.input-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  z-index: 20;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 50ms both;
+}
+
+.input-wrap.top {
+  position: relative;
+  top: auto;
+}
+
+.trackerIn {
+  width: 900px;
+  max-width: 70vw;
+  height: 58px;
+  border-radius: 8px;
+  background: var(--sf);
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  padding: 0 24px;
+  outline: none;
+  font-size: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trackerIn::placeholder {
+  color: var(--tm);
+}
+
+.trackerIn:focus {
+  border-color: var(--ac);
+  background: var(--sf2);
+  box-shadow: 0 0 20px var(--acg);
+}
+
+.trackBtn {
+  height: 58px;
+  padding: 0 34px;
+  border-radius: 8px;
+  border: 1px solid var(--ac);
+  background: var(--ac);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trackBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--acg), 0 0 12px var(--ac);
+  filter: brightness(1.1);
+}
+
+.trackBtn:active {
+  transform: scale(0.97);
+}
+
+.trackBtn:disabled,
+.trackerIn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ================= GRAPH SECTION WORKSPACE ================= */
+.graph-section {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+/* Corner HUD reticle brackets for a secure tactical layout */
+.graph-section::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid var(--bd2);
+  border-left: 2px solid var(--bd2);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.graph-section::after {
+  content: '';
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 2px solid var(--bd2);
+  border-right: 2px solid var(--bd2);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ================= FLUID VIEWPORT CONTAINER ================= */
+.web-container {
+  position: relative;
+  width: 1300px;
+  height: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  flex-shrink: 0;
+  transform-origin: center center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.web-container::before {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: -24px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 2px solid var(--bd2);
+  border-left: 2px solid var(--bd2);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.web-container::after {
+  content: '';
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid var(--bd2);
+  border-right: 2px solid var(--bd2);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Apply mathematical fluid scaling to fit viewport constraints fully */
+@media (max-width: 1400px), (max-height: 1000px) {
+  .web-container {
+    transform: scale(calc(min(90vw / 1300, 48vh / 900))); /* Base scale on 48vh constraint to stay clear of top input & bottom footer */
+  }
+}
+
+/* ================= SVG LINES ================= */
+.svg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Laser glow variables per theme (Red Lasers!) */
+body.dark {
+  --laser-glow-1: #ff0055;
+  --laser-glow-2: #ff0000;
+}
+body.light {
+  --laser-glow-1: #ff2200;
+  --laser-glow-2: #b30000;
+}
+
+.svg-line {
+  stroke: var(--ac);
+  stroke-width: 2px;
+  /* elegant dash-array animation simulating data flow stream */
+  stroke-dasharray: 6 12;
+  animation: activeFlow 20s linear infinite both;
+  filter: drop-shadow(0 0 6px var(--acg));
+  opacity: 0.75;
+  transition: stroke 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              stroke-width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* High-energy Death Star style laser beam */
+.svg-line.laser-beam {
+  stroke: #ffffff !important;
+  stroke-dasharray: none !important;
+  animation: laser-charging-pulse 0.6s ease-in-out infinite alternate !important;
+  opacity: 1 !important;
+}
+
+@keyframes activeFlow {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes laser-charging-pulse {
+  0%, 100% {
+    stroke-width: 3.5px;
+    filter: drop-shadow(0 0 2px #ffffff) 
+            drop-shadow(0 0 6px var(--laser-glow-1)) 
+            drop-shadow(0 0 12px var(--laser-glow-2));
+  }
+  50% {
+    stroke-width: 5.5px;
+    filter: drop-shadow(0 0 3px #ffffff) 
+            drop-shadow(0 0 10px var(--laser-glow-1)) 
+            drop-shadow(0 0 20px var(--laser-glow-2));
+  }
+}
+
+/* Dynamic Hover Particles (Fiery Red/Amber Sparks) */
+.node-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ff3300 30%, #b30000 80%, #4a0000 100%);
+  box-shadow: 
+    0 0 12px #ff3300, 
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1; /* Sit behind the node content but in front of lines */
+  --dist: 160px; /* Default explosion distance */
+}
+
+.center-node-wrap .node-particle {
+  --dist: 240px; /* Center node explosions go further */
+}
+
+/* Play the particle explosion ONLY on active hover */
+.node:hover .node-particle,
+.center-node-wrap:hover .node-particle {
+  animation: explodeBall var(--speed) cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes explodeBall {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + var(--x-dir) * var(--dist)),
+      calc(-50% + var(--y-dir) * var(--dist))
+    ) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* ================= CENTER NODE ================= */
+.center-node-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tracker-risk-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.safe-ring {
+  stroke: var(--lo);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--lo));
+}
+
+.medium-ring {
+  stroke: var(--me);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--me));
+}
+
+.high-ring {
+  stroke: var(--hi);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 12px var(--hi));
+}
+
+.center-node {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--sf);
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 5;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 0 40px rgba(212, 168, 67, 0.08);
+  backdrop-filter: blur(24px); /* heavy glassmorphism blur */
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.center-node:hover {
+  border-color: var(--ac);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 24px var(--acg);
+}
+
+.center-site {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  max-width: 172px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.center-score {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--tm);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@keyframes trackerNodeFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0);
+  }
+}
+
+/* ================= OUTER NETWORK NODES ================= */
+.node {
+  position: absolute;
+  cursor: pointer;
+  z-index: 200; /* Stacks above lines (z-index 10) but below center node wrap (z-index 1000) */
+  overflow: visible;
+  animation: trackerNodeFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.node-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--sf);
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  backdrop-filter: blur(24px); /* heavy glassmorphism blur */
+  -webkit-backdrop-filter: blur(24px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+body.light .node-inner {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
+}
+
+.node:hover {
+  z-index: 3000 !important; /* Stacks above center node wrap (z-index 1000) so tooltip overlaps center node */
+}
+
+.node:hover .node-inner {
+  transform: scale(1.12);
+  border-color: var(--ac);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 16px var(--acg);
+}
+
+.node:active .node-inner {
+  transform: scale(0.96);
+}
+
+.node-title {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  font-family: 'JetBrains Mono', monospace;
+  word-break: break-word;
+}
+
+/* ================= HIGH-FIDELITY GLASSMORPHIC TOOLTIP ================= */
+.node-desc {
+  position: absolute;
+  width: 240px;
+  background: rgba(8, 8, 8, 0.9); /* transparent variable blend */
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0;
+  pointer-events: none;
+  --translate-y: 12px;
+  transform: var(--translate-x, -50%) translateY(var(--translate-y));
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px); /* high-fidelity overlay blur */
+  font-family: 'JetBrains Mono', monospace;
+}
+
+body.light .node-desc {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--bd2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.node:hover .node-desc {
+  opacity: 1;
+  --translate-y: 0px;
+}
+
+/* ================= LOADING SPINNER ================= */
+.loading-wrap.scanner-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--sf);
+  padding: 40px 24px;
+  max-width: 680px;
+  width: 90%;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(212, 168, 67, 0.02);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease both;
+}
+
+.scanner-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 40%, rgba(212, 168, 67, 0.15) 50%, var(--ac) 50%, rgba(212, 168, 67, 0.15) 51%, transparent 60%);
+  pointer-events: none;
+  z-index: 5;
+  animation: scan 4s ease-in-out infinite;
+}
+
+.loading-hud-panel {
+  width: 100%;
+  border: 1px solid var(--bd2);
+  border-radius: 8px;
+  background: var(--sf2);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.terminal-header {
+  background: var(--sf3);
+  border-bottom: 1px solid var(--bd2);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--td);
+}
+.terminal-dot:nth-child(1) { background: var(--hi); }
+.terminal-dot:nth-child(2) { background: var(--me); }
+.terminal-dot:nth-child(3) { background: var(--lo); }
+
+.terminal-title {
+  margin-left: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.terminal-body {
+  padding: 24px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.load-txt {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tx);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.load-sub-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--td);
+}
+
+.load-sub-feed p {
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.blinking-readout {
+  color: var(--ac);
+  animation: blink 1.5s infinite;
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes scaleIn {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= RESPONSIVE LAYOUTS ================= */
+@media (max-width: 1100px) {
+  .tracker-page {
+    padding: 16px;
+  }
+
+  .tracker-heading {
+    font-size: 40px;
+  }
+
+  .trackerIn {
+    width: 70vw;
+    max-width: none;
+  }
+
+  .node {
+    width: 95px;
+    height: 95px;
+  }
+
+  .node-title {
+    font-size: 11px;
+  }
+
+  .center-node {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* ================= SPECIALIZED TRACKER LOADING SCREEN ================= */
+.tracker-loader-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  min-height: 480px;
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  z-index: 100;
+  animation: fadeIn 0.4s ease both;
+}
+
+.tracker-loader-wrapper {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+/* Spinning Center Node styling */
+.tracker-loader-center-node {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--sf);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.5), 
+    0 0 30px rgba(212, 168, 67, 0.05),
+    inset 0 0 20px rgba(212, 168, 67, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.3s;
+}
+
+body.light .tracker-loader-center-node {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(184, 134, 11, 0.3);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.06), 
+    0 0 30px rgba(184, 134, 11, 0.05),
+    inset 0 0 20px rgba(184, 134, 11, 0.05);
+}
+
+.loader-node-spinner {
+  position: absolute;
+  inset: -6px;
+  border: 2px solid transparent;
+  border-top-color: var(--ac);
+  border-bottom-color: var(--ac);
+  border-radius: 50%;
+  animation: spin 3s linear infinite;
+  filter: drop-shadow(0 0 8px var(--ac));
+}
+
+.loader-node-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx);
+  font-family: 'JetBrains Mono', monospace;
+  text-align: center;
+  z-index: 2;
+  user-select: none;
+}
+
+.loader-core-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+  animation: floatIcon 2s ease-in-out infinite;
+}
+
+.loader-core-site {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--tm);
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Thrown Yellow Balls (Particles) everywhere */
+.thrown-data-ball {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffd700 20%, #b8860b 80%, #543d00 100%);
+  box-shadow: 
+    0 0 15px var(--ac), 
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  animation: throwBall var(--speed) cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+  animation-delay: var(--delay);
+}
+
+body.light .thrown-data-ball {
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffdf7a 25%, #b8860b 65%, #6e4e00 100%);
+  box-shadow: 
+    0 0 12px var(--ac), 
+    0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes throwBall {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + var(--x-dir) * 320px),
+      calc(-50% + var(--y-dir) * 320px)
+    ) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.tracker-loader-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--tm);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  animation: blink 2.5s infinite;
+  margin-top: 16px;
+  z-index: 10;
+}
+
+/* ================= SOLAR SYSTEM REVOLVING ORBITAL STYLES ================= */
+.orbit-line-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none; /* Allow mouse events to pass through empty orbital space */
+  z-index: 5; /* Always stacked at the bottom behind center node and nodes */
+}
+
+.orbit-node-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 10; /* Stacked above connection lines, below center node */
+}
+
+/* Elevate the active hovered wrapper above all other network lanes to prevent overlap */
+.orbit-node-wrap.active-hover,
+.orbit-node-wrap:hover {
+  z-index: 2000 !important; /* Stacked high above center node wrap on hover */
+}
+
+/* Enable hover event detection strictly on the nodes */
+.orbit-node-wrap .node {
+  pointer-events: auto;
+}
+
+/* Dynamic Keplerian Orbits Revolving Keyframe Animations */
+@keyframes revolve-clockwise {
+  from { transform: rotate(var(--start-angle)); }
+  to { transform: rotate(calc(var(--start-angle) + 360deg)); }
+}
+
+@keyframes revolve-counter {
+  from { transform: rotate(calc(var(--start-angle) + 360deg)); }
+  to { transform: rotate(var(--start-angle)); }
+}
+
+@keyframes counter-revolve-clockwise {
+  from { transform: translate(-50%, -50%) rotate(var(--start-angle)); }
+  to { transform: translate(-50%, -50%) rotate(calc(var(--start-angle) - 360deg)); }
+}
+
+@keyframes counter-revolve-counter {
+  from { transform: translate(-50%, -50%) rotate(calc(var(--start-angle) - 360deg)); }
+  to { transform: translate(-50%, -50%) rotate(var(--start-angle)); }
+}
+
+/* Target-Specific Pause-on-Hover ONLY when hovering over an outer node or the center node */
+.web-container:has(.node:hover) .orbit-line-wrap,
+.web-container:has(.node:hover) .orbit-node-wrap,
+.web-container:has(.node:hover) .node,
+.web-container:has(.center-node-wrap:hover) .orbit-line-wrap,
+.web-container:has(.center-node-wrap:hover) .orbit-node-wrap,
+.web-container:has(.center-node-wrap:hover) .node,
+.web-container:has(.center-node:hover) .orbit-line-wrap,
+.web-container:has(.center-node:hover) .orbit-node-wrap,
+.web-container:has(.center-node:hover) .node {
+  animation-play-state: paused !important;
+}
+
+/* Centered High-Fidelity glassmorphic description tooltip for revolving nodes */
+.node .node-desc {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) translateY(var(--translate-y)) !important;
+  margin: 0 !important;
+}
+
+.node .node-desc.tooltip-above {
+  top: auto !important;
+  bottom: calc(100% + 12px) !important;
+  --translate-y: -12px;
+}
+
+.node .node-desc.tooltip-below {
+  top: calc(100% + 12px) !important;
+  bottom: auto !important;
+  --translate-y: 12px;
+}
+
+.node:hover .node-desc.tooltip-above,
+.node:hover .node-desc.tooltip-below {
+  opacity: 1;
+  --translate-y: 0px;
+}
+
+/* Concentric orbital gold paths in the background */
+.visual-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(212, 168, 67, 0.08); /* Faint elegant dashed gold line */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 15px rgba(212, 168, 67, 0.01);
+}
+
+body.light .visual-orbit-ring {
+  border-color: rgba(184, 134, 11, 0.08);
+}
+
+/* ================= STARFIELD BACKGROUND ENVIRONMENT ================= */
+.space-starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* Sits completely in the background behind other contents */
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: twinkle 3s infinite ease-in-out;
+  will-change: opacity;
+}
+
+/* Dark theme: bluish-white stars */
+body.dark .star {
+  background: #ffffff;
+  box-shadow: 
+    0 0 3px #ffffff,
+    0 0 8px rgba(166, 200, 255, 0.9), 
+    0 0 12px rgba(166, 200, 255, 0.4);
+}
+
+/* Light theme: rich, warm dark amber-bronze stars with an embossed drop-shadow for high-contrast on light paper background */
+body.light .star {
+  background: #a05a00; /* Deep bronze gold */
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.15), 
+    0 0 4px rgba(160, 90, 0, 0.2);
+  animation-name: twinkle-light; /* Override with larger scaling animation */
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes twinkle-light {
+  0%, 100% { opacity: 0.35; transform: scale(1.2); }
+  50% { opacity: 1; transform: scale(1.75); }
+}
+
+/* Elevate other elements to stack properly above the starfield */
+.tracker-heading {
+  position: relative;
+  z-index: 10;
+}
+
+.graph-section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Active graph heading: Solar System of DATA */
+.graph-active-heading {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--tx);
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.graph-active-heading em {
+  font-style: italic;
+  color: var(--ac);
+  text-shadow: 0 0 15px var(--acg);
+}

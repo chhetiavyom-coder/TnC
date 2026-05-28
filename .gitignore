@@ -1,0 +1,22 @@
+# Ignore zip files at root
+/*.zip
+
+# Ignore node_modules everywhere
+**/node_modules/
+
+# Ignore environment variables
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+
+# Ignore build directories
+**/dist/
+**/build/
+**/.next/
+**/out/
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db

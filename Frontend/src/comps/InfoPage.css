@@ -1,0 +1,708 @@
+/* ================= INFO PAGE SKEUOMORPHIC & HOLOGRAPHIC NOTEBOOK STYLES ================= */
+
+/* The Desk Backdrop Surface */
+.info-page.notebook-mode {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 80px 24px 180px;
+  flex: 1;
+  position: relative;
+  perspective: 1800px; /* Activates gorgeous 3D folding space */
+  background: radial-gradient(circle at center, #020617 0%, #000000 100%); /* obsidian cyber-desk surface */
+  transition: background 0.4s ease;
+}
+
+body.light .info-page.notebook-mode {
+  background: radial-gradient(circle at center, #faf6ee 0%, #dcd0bc 100%); /* premium golden leather/wood desk */
+}
+
+/* Category header tag */
+.info-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 191, 255, 0.1);
+  border: 1px solid rgba(0, 191, 255, 0.3);
+  color: #00e5ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.2);
+}
+
+body.light .info-tag {
+  background: var(--acg);
+  border: 1px solid rgba(212, 168, 67, 0.2);
+  color: var(--ac);
+  box-shadow: 0 0 12px var(--acg);
+}
+
+.info-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+}
+
+body.light .info-title {
+  color: var(--tx);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.info-title em {
+  font-style: italic;
+  color: #00e5ff;
+  text-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+}
+
+body.light .info-title em {
+  color: var(--ac);
+  text-shadow: 0 0 20px var(--acg);
+}
+
+.info-sub {
+  color: #b0e5fc;
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 54px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+body.light .info-sub {
+  color: var(--tm);
+  text-shadow: none;
+}
+
+/* ================= 3D SPIRAL BINDER RINGS ================= */
+.notebook-binder-rings {
+  position: sticky;
+  top: 90px;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto -16px;
+  padding: 0 54px;
+  pointer-events: none;
+  transition: top 0.3s ease;
+}
+
+/* Dark Mode - Blue Holographic Energy rings */
+.binder-ring {
+  width: 14px;
+  height: 38px;
+  background: linear-gradient(to right, #003366, #00bfff 40%, #ffffff 50%, #00bfff 60%, #003366);
+  border-radius: 6px;
+  box-shadow: 
+    0 0 15px rgba(0, 191, 255, 0.85),
+    0 4px 6px rgba(0, 0, 0, 0.4);
+  filter: drop-shadow(0 0 4px rgba(0, 191, 255, 0.6));
+}
+
+/* Light Mode - Silver Metallic Chrome rings */
+body.light .binder-ring {
+  background: linear-gradient(to right, #444, #bbb 20%, #fff 40%, #ddd 60%, #888 80%, #333);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+  filter: none;
+}
+
+/* ================= THE STICKY PAPER PAGES ================= */
+.info-card, .info-cta {
+  position: sticky;
+  top: 120px; /* Aligns perfectly with the original sticky height */
+  border-radius: 6px 6px 16px 16px;
+  padding: 24px 44px 44px 80px; /* Large left padding for binder margin */
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: z-index 0.3s step-end;
+  margin-bottom: 96px; /* Restores the perfect compact spacing stack */
+  
+  /* Dark Mode: Blue Holographic Panels styling */
+  background: rgba(8, 20, 42, 0.65); /* transparent cyan-blue glass */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #b0e5fc; /* ice blue text */
+  border: 1px solid rgba(0, 191, 255, 0.25);
+  box-shadow: 
+    0 0 25px rgba(0, 191, 255, 0.12),
+    inset 0 0 15px rgba(0, 191, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  
+  /* Neon cyan margin + faint blue holographic grid horizontal rules */
+  background-image: 
+    linear-gradient(to right, transparent 58px, rgba(0, 229, 255, 0.35) 58px, rgba(0, 229, 255, 0.35) 60px, transparent 60px),
+    linear-gradient(rgba(0, 191, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+}
+
+/* Light Mode: Realistic Aged Cream Paper styling */
+body.light .info-card, body.light .info-cta {
+  background: #fdfcf7; /* aged cream paper sheet */
+  color: #111f3d;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: none;
+  box-shadow: 0 12px 38px rgba(100, 80, 60, 0.09), inset 0 3px 0 #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  
+  /* Crimson margin line + faint blue ruled lines */
+  background-image: 
+    linear-gradient(to right, transparent 58px, rgba(219, 68, 85, 0.25) 58px, rgba(219, 68, 85, 0.25) 60px, transparent 60px),
+    linear-gradient(rgba(18, 36, 74, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+}
+
+/* Authentic Paper binder punch holes */
+.notebook-punch-holes {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 20px;
+  margin-bottom: 28px;
+  pointer-events: none;
+  margin-left: -36px; /* align with external rings */
+  width: calc(100% + 72px);
+}
+
+/* Dark Mode: Holographic Blue Energy nodes/sockets */
+.punch-hole {
+  width: 14px;
+  height: 14px;
+  background: #000c20;
+  border: 1px solid rgba(0, 191, 255, 0.4);
+  border-radius: 50%;
+  box-shadow: 
+    inset 0 0 8px rgba(0, 191, 255, 0.7),
+    0 0 4px rgba(0, 191, 255, 0.3);
+}
+
+/* Light Mode: Realistic 3D Inset Holes */
+body.light .punch-hole {
+  background: #cfc2b2;
+  border: none;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* Typography styles */
+.info-card h2, .info-ch h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #00e5ff; /* Holographic neon cyan */
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+body.light .info-card h2, body.light .info-ch h2 {
+  color: #12244a; /* fountain pen royal blue ink */
+  text-shadow: none;
+}
+
+.info-card p {
+  font-size: 16.5px;
+  color: #b0e5fc; /* Soft ice blue */
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+body.light .info-card p {
+  color: #2b354a; /* classic navy ink */
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.info-card strong {
+  color: #ffca28; /* high contrast bright neon gold */
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 202, 40, 0.2);
+}
+
+body.light .info-card strong {
+  color: #0b1530;
+  text-shadow: none;
+}
+
+/* Rule line list alignment */
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 4px;
+  margin-top: 14px;
+}
+
+.info-list li {
+  font-size: 16.5px;
+  color: #b0e5fc;
+  line-height: 1.8;
+  padding-left: 24px;
+  position: relative;
+}
+
+body.light .info-list li {
+  color: #2b354a;
+}
+
+.info-list li::before {
+  content: '✎'; /* Handwritten pen bullet */
+  position: absolute;
+  left: 0;
+  color: #00e5ff;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+}
+
+body.light .info-list li::before {
+  color: var(--ac);
+  text-shadow: none;
+}
+
+/* Grid layout within notebooks */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.info-grid-item {
+  background: rgba(0, 191, 255, 0.02);
+  border: 1px dashed rgba(0, 191, 255, 0.25);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+body.light .info-grid-item {
+  background: rgba(0,0,0,0.015);
+  border: 1px dashed rgba(18, 36, 74, 0.15);
+}
+
+.info-grid-item:hover {
+  background: rgba(0, 191, 255, 0.05);
+  border-color: #00e5ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 191, 255, 0.15);
+}
+
+body.light .info-grid-item:hover {
+  background: rgba(184, 134, 11, 0.03);
+  border-color: var(--ac);
+  box-shadow: 0 6px 16px rgba(18, 36, 74, 0.04);
+}
+
+.grid-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+}
+
+body.light .grid-label {
+  color: #12244a;
+  text-shadow: none;
+}
+
+.grid-cat {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffca28; /* glowing gold */
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+body.light .grid-cat {
+  color: var(--a3);
+}
+
+.grid-desc {
+  font-size: 14px;
+  color: #a5dcf5;
+  line-height: 1.6;
+}
+
+body.light .grid-desc {
+  color: #3b455e;
+}
+
+/* Danger / Warning List styling */
+.warn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.warn-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: rgba(0, 191, 255, 0.02);
+  border: 1px solid rgba(0, 191, 255, 0.15);
+  border-left: 4px solid #00e5ff;
+  border-radius: 8px;
+  padding: 18px 22px;
+  transition: all 0.3s ease;
+}
+
+body.light .warn-item {
+  background: rgba(0,0,0,0.015);
+  border: 1px solid rgba(18, 36, 74, 0.08);
+  border-left: 4px solid var(--hi);
+}
+
+.warn-item:hover {
+  background: rgba(0, 191, 255, 0.05);
+  border-color: rgba(0, 191, 255, 0.3);
+  transform: translateX(4px);
+  box-shadow: 0 4px 15px rgba(0, 191, 255, 0.1);
+}
+
+body.light .warn-item:hover {
+  background: rgba(18, 36, 74, 0.02);
+  border-color: rgba(18, 36, 74, 0.15);
+  box-shadow: none;
+}
+
+.warn-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+}
+
+body.light .warn-label {
+  color: #12244a;
+  text-shadow: none;
+}
+
+.warn-desc {
+  font-size: 14.5px;
+  color: #a5dcf5;
+  line-height: 1.6;
+  display: block;
+}
+
+body.light .warn-desc {
+  color: #3b455e;
+}
+
+/* Tip Numbers index badge */
+.tip-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(0, 191, 255, 0.15);
+  border: 1px solid rgba(0, 191, 255, 0.35);
+  color: #00e5ff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.2);
+}
+
+body.light .tip-num {
+  background: var(--acg);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  color: var(--ac);
+  box-shadow: none;
+}
+
+.warn-item:hover .tip-num, .tip-item:hover .tip-num {
+  transform: scale(1.15);
+  background: #00e5ff;
+  color: #020617 !important;
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px #00e5ff;
+}
+
+body.light .warn-item:hover .tip-num, body.light .tip-item:hover .tip-num {
+  background: var(--ac);
+  color: #ffffff !important;
+  border-color: var(--ac);
+  box-shadow: none;
+}
+
+/* Tips list */
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tip-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 0 -14px;
+  border: 1px solid transparent;
+}
+
+.tip-item:hover {
+  background: rgba(0, 191, 255, 0.03);
+  border-color: rgba(0, 191, 255, 0.15);
+  transform: translateX(6px);
+}
+
+body.light .tip-item:hover {
+  background: rgba(184, 134, 11, 0.02);
+  border-color: rgba(184, 134, 11, 0.08);
+}
+
+.tip-text {
+  font-size: 16px;
+  color: #a5dcf5;
+  line-height: 1.7;
+  padding-top: 3px;
+}
+
+body.light .tip-text {
+  color: #3b455e;
+}
+
+.tip-text strong {
+  color: #00e5ff;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+}
+
+body.light .tip-text strong {
+  color: #12244a;
+  text-shadow: none;
+}
+
+/* Sleek digital region badges */
+.region-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  line-height: 1;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+body.light .region-badge {
+  background: rgba(18, 36, 74, 0.08);
+  color: #12244a;
+  border: 1px solid rgba(18, 36, 74, 0.15);
+}
+
+body.dark .region-badge {
+  background: rgba(0, 191, 255, 0.15);
+  color: #00e5ff;
+  border: 1px solid rgba(0, 191, 255, 0.3);
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.2);
+}
+
+/* Notebook Cover/Sign-off Back Page (CTA) */
+.info-cta {
+  background: rgba(12, 30, 60, 0.75); /* denser holographic backdrop */
+  border: 2px solid rgba(0, 229, 255, 0.35);
+  text-align: center;
+  color: #a5dcf5;
+  font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 
+    0 0 35px rgba(0, 229, 255, 0.15),
+    inset 0 0 20px rgba(0, 229, 255, 0.08);
+}
+
+body.light .info-cta {
+  background: #fbfbf2; /* slightly darker back-cover parchment */
+  border: 2px solid rgba(184, 134, 11, 0.15);
+  color: #3b455e;
+  box-shadow: 0 12px 38px rgba(100, 80, 60, 0.09), inset 0 3px 0 #ffffff;
+}
+
+.info-cta p {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-bottom: 0;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+body.light .info-cta p {
+  color: #12244a;
+  text-shadow: none;
+}
+
+.info-cta button {
+  background: #00e5ff;
+  color: #020617 !important;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 32px;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 229, 255, 0.35);
+}
+
+body.light .info-cta button {
+  background: var(--ac);
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(184, 134, 11, 0.25);
+}
+
+.info-cta button:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.5);
+}
+
+body.light .info-cta button:hover {
+  background: #d4a843;
+  box-shadow: 0 10px 24px rgba(184, 134, 11, 0.4);
+}
+
+.info-cta button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ================= MOBILE DESIGN ADAPTATIONS ================= */
+@media (max-width: 768px) {
+  .info-page.notebook-mode {
+    padding: 48px 16px 100px;
+  }
+  
+  .info-title {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+  
+  .info-sub {
+    font-size: 16.5px;
+    margin-bottom: 38px;
+  }
+
+  .notebook-binder-rings {
+    top: 75px;
+    padding: 0 24px;
+    margin-bottom: -12px;
+  }
+
+  .binder-ring {
+    width: 10px;
+    height: 30px;
+  }
+
+  .notebook-punch-holes {
+    padding: 0 10px;
+    margin-left: -16px;
+    width: calc(100% + 32px);
+    margin-bottom: 20px;
+  }
+
+  .punch-hole {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .info-card, .info-cta {
+    top: 110px;
+    padding: 16px 20px 30px 54px; /* Shrunk padding on mobile */
+    margin-bottom: 64px;
+
+    /* Responsive grid ruling and margin alignments */
+    background-image: 
+      linear-gradient(to right, transparent 38px, rgba(0, 229, 255, 0.35) 38px, rgba(0, 229, 255, 0.35) 40px, transparent 40px),
+      linear-gradient(rgba(0, 191, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 28px;
+  }
+
+  body.light .info-card, body.light .info-cta {
+    background-image: 
+      linear-gradient(to right, transparent 38px, rgba(219, 68, 85, 0.25) 38px, rgba(219, 68, 85, 0.25) 40px, transparent 40px),
+      linear-gradient(rgba(18, 36, 74, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 28px;
+  }
+
+  .info-card h2, .info-ch h2 {
+    font-size: 20px;
+  }
+
+  .info-card p {
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .info-grid-item {
+    padding: 14px;
+  }
+
+  .grid-label {
+    font-size: 16px;
+  }
+
+  .warn-item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .tip-item {
+    padding: 8px 0;
+    margin: 0;
+  }
+
+  .tip-text {
+    font-size: 14.5px;
+  }
+}
